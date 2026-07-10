@@ -11,7 +11,7 @@ async function bootstrap() {
   const app = await NestFactory.create<NestFastifyApplication>(
     AppModule,
     new FastifyAdapter({
-      logger: true,
+      logger: false,
     }),
   );
 
@@ -22,9 +22,9 @@ async function bootstrap() {
       forbidNonWhitelisted: true,
     }),
   );
-
+await app.enableCors();
   await app.listen({
-    port: Number(process.env.PORT) || 3000,
+    port: Number(process.env.PORT) || 2000,
     host: '0.0.0.0',
   });
 }

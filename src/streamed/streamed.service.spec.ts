@@ -1,15 +1,15 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { CassandraService } from './cassandra.service';
+import { StreamedService } from './streamed.service';
 
-describe('CassandraService', () => {
-  let service: CassandraService;
+describe('StreamedService', () => {
+  let service: StreamedService;
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [CassandraService],
+      providers: [StreamedService],
     }).compile();
 
-    service = module.get<CassandraService>(CassandraService);
+    service = module.get<StreamedService>(StreamedService);
   });
 
   it('should be defined', () => {
